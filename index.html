@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h2></h2>
+    </header>
+    <main>
+      <form id="word-search" action="" class="word-search">
+        <input
+          type="text"
+          name="word-search-input"
+          id="word-search-input"
+          class="word-search-input"
+          placeholder="Search a word...."
+        />
+        <button type="submit" class="search-button" id="search-button">
+          Search Word
+        </button>
+      </form>
+
+      <div class="display" id="display">
+        <div class="name-audio-button" id="name-audio-button">
+          <div class="name-phonetic">
+            <h2 class="searched-name" id="searched-name"></h2>
+            <span class="phonetic"><p id="phonetic"></p></span>
+          </div>
+          <div class="audio-div">
+            <audio src="" class="word-audio" id="word-audio"></audio>
+            <button
+              type="button"
+              class="audio-button"
+              id="audio-button"
+              disabled
+            ></button>
+          </div>
+        </div>
+
+        <div class="meanings" id="meanings"></div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
