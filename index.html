@@ -5,9 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
   </head>
   <body>
     <main>
+      <header>
+        <p class="eyebrow">Cleo's MasterPiece</p>
+        <h2 class="header">Kenyan Dictionary</h2>
+        <h5 class="sub-header">
+          Look up any word meaning, pronunciation, and how to use it.
+        </h5>
+      </header>
       <form id="word-search" action="" class="word-search">
         <input
           type="text"
@@ -17,14 +34,16 @@
           placeholder="Search a word...."
         />
         <button type="submit" class="search-button" id="search-button">
-          Search Word
+          <i class="fa-solid fa-search"></i>
+          <span id="search-button-text">Search Word</span>
         </button>
       </form>
 
       <div class="display" id="display">
         <div class="name-audio-button" id="name-audio-button">
           <div class="name-phonetic">
-            <h2 class="searched-name" id="searched-name"></h2>
+            <div class="banner"></div>
+            <h2 class="searched-name" id="searched-name">Nothing yet</h2>
             <span class="phonetic"><p id="phonetic"></p></span>
           </div>
           <div class="audio-div">
@@ -34,11 +53,17 @@
               class="audio-button"
               id="audio-button"
               disabled
-            ></button>
+            >
+              <i class="fa-solid fa-volume-xmark icon-off"></i>
+              <i class="fa-solid fa-play icon-play"></i>
+              <i class="fa-solid fa-pause icon-pause"></i>
+            </button>
           </div>
         </div>
 
-        <div class="meanings" id="meanings"></div>
+        <div class="meanings" id="meanings">
+          <p class="idle">Search a word to see it defined here</p>
+        </div>
       </div>
     </main>
 

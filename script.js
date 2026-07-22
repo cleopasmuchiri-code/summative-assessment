@@ -1,7 +1,9 @@
 // public dictionary url
+
 const url = "https://api.dictionaryapi.dev/api/v2/entries/en/";
 
 // import html tags
+
 const form = document.getElementById("word-search");
 const display = document.getElementById("display");
 const nameDisplay = document.getElementById("searched-name");
@@ -9,13 +11,20 @@ const audioDisplay = document.getElementById("word-audio");
 const phoneticsDisplay = document.getElementById("phonetic");
 const meaningsDisplay = document.getElementById("meanings");
 const playButton = document.getElementById("audio-button");
+const searchButtonText = document.getElementById("search-button-text");
 
 // add event listener to the form
+
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const wordInput = document.getElementById("word-search-input");
   const word = wordInput.value.trim();
+
+  if (!word) {
+    wordInput.focus();
+    return;
+  }
 
   fetchWordMeaning(word);
   wordInput.value = "";
@@ -24,19 +33,21 @@ form.addEventListener("submit", (e) => {
 // fetch function
 
 async function fetchWordMeaning(word) {
+  setLoadingState(word);
+
   try {
-    const response = await fetch(`${url}${encodeURIComponent(word)}`);
+    const response = await fetch(`${url}${word}`);
     const data = await response.json();
 
     if (!response.ok) {
       displayErrors(data);
       return;
     }
-    console.log("Past this");
 
     meaningsDisplay.innerHTML = "";
     playButton.classList.remove("is-audio");
     playButton.disabled = true;
+    searchButtonText.textContent = "Search Word";
 
     displayMeaning(data);
   } catch (error) {
@@ -49,6 +60,7 @@ function displayErrors(data) {
   meaningsDisplay.innerHTML = "";
   nameDisplay.innerHTML = "";
   phoneticsDisplay.innerHTML = "";
+  searchButtonText.textContent = "Search Word";
   audioDisplay.src = "";
   playButton.classList.remove("is-audio");
   playButton.classList.remove("is-playing");
@@ -157,4 +169,12 @@ function renderTermList(container, terms, className) {
     list.appendChild(item);
   });
   container.appendChild(list);
+}
+
+// function for loading state
+function setLoadingState(word) {
+  nameDisplay.textContent = word;
+  phoneticsDisplay.textContent = "";
+  meaningsDisplay.innerHTML = `<p class="loading-text">Looking up "${word}"…</p>`;
+  searchButtonText.textContent = "Searching...";
 }
