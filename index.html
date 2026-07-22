@@ -50,6 +50,15 @@
             <audio src="" class="word-audio" id="word-audio"></audio>
             <button
               type="button"
+              class="favorite-button"
+              id="favorite-button"
+              disabled
+            >
+              <i class="fa-regular fa-heart icon-unfaved"></i>
+              <i class="fa-solid fa-heart icon-faved"></i>
+            </button>
+            <button
+              type="button"
               class="audio-button"
               id="audio-button"
               disabled
@@ -63,6 +72,15 @@
 
         <div class="meanings" id="meanings">
           <p class="idle">Search a word to see it defined here</p>
+        </div>
+      </div>
+
+      <div class="favorites-section" id="favorites-section">
+        <h3 class="favorites-title">Favorites</h3>
+        <div class="favorites-list" id="favorites-list">
+          <p class="favorites-empty" id="favorites-empty">
+            No favorites yet — search a word and tap the heart.
+          </p>
         </div>
       </div>
     </main>

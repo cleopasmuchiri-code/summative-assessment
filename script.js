@@ -12,6 +12,9 @@ const phoneticsDisplay = document.getElementById("phonetic");
 const meaningsDisplay = document.getElementById("meanings");
 const playButton = document.getElementById("audio-button");
 const searchButtonText = document.getElementById("search-button-text");
+const favoriteButton = document.getElementById("favorite-button");
+const favoritesList = document.getElementById("favorites-list");
+const favoritesEmpty = document.getElementById("favorites-empty");
 
 // add event listener to the form
 
@@ -66,6 +69,9 @@ function displayErrors(data) {
   playButton.classList.remove("is-playing");
   playButton.disabled = true;
 
+  favoriteButton.disabled = true;
+  favoriteButton.classList.remove("is-faved");
+
   const errorMessageTitle = document.createElement("h2");
   errorMessageTitle.textContent = data.title;
   errorMessageTitle.classList.add("error-title");
@@ -102,6 +108,13 @@ function displayMeaning(data) {
   playButton.classList.add("is-audio");
   playButton.disabled = false;
   playButton.classList.remove("is-playing");
+
+  favoriteButton.disabled = false;
+  if (isFavorited(name)) {
+    favoriteButton.classList.add("is-faved");
+  } else {
+    favoriteButton.classList.remove("is-faved");
+  }
 
   data.forEach((entry) => {
     entry.meanings.forEach((meaning) => {
@@ -146,6 +159,21 @@ playButton.addEventListener("click", () => {
   }
 });
 
+// favourites button
+favoriteButton.addEventListener("click", () => {
+  const word = nameDisplay.textContent;
+
+  if (isFavorited(word)) {
+    removeFavorite(word);
+    favoriteButton.classList.remove("is-faved");
+  } else {
+    addFavourite(word);
+    favoriteButton.classList.add("is-faved");
+  }
+
+  renderFavorites();
+});
+
 audioDisplay.addEventListener("play", () => {
   playButton.classList.add("is-playing");
 });
@@ -178,3 +206,77 @@ function setLoadingState(word) {
   meaningsDisplay.innerHTML = `<p class="loading-text">Looking up "${word}"…</p>`;
   searchButtonText.textContent = "Searching...";
 }
+
+// functions for favourites
+
+// get favourites
+function getFavorites() {
+  const stored = localStorage.getItem("favourites");
+  return stored ? JSON.parse(stored) : [];
+}
+
+// add to favourites
+function addFavourite(word) {
+  const favourites = getFavorites();
+
+  if (favourites.includes(word)) return;
+
+  const updated = [...favourites, word];
+  localStorage.setItem("favourites", JSON.stringify(updated));
+}
+
+// remove from favourites
+function removeFavorite(word) {
+  const favorites = getFavorites();
+  const updated = favorites.filter((fav) => fav !== word);
+  localStorage.setItem("favourites", JSON.stringify(updated));
+}
+
+// check if its favourite
+function isFavorited(word) {
+  return getFavorites().includes(word);
+}
+
+// render favourites
+function renderFavorites() {
+  const favorites = getFavorites();
+  favoritesList.innerHTML = "";
+
+  if (favorites.length === 0) {
+    favoritesEmpty.classList.remove("hidden");
+    return;
+  }
+  favoritesEmpty.classList.add("hidden");
+
+  favorites.forEach((word) => {
+    const chip = document.createElement("button");
+    chip.classList.add("favorite-chip");
+    chip.type = "button";
+
+    const label = document.createElement("span");
+    label.textContent = word;
+    chip.appendChild(label);
+
+    const removeBtn = document.createElement("span");
+    removeBtn.classList.add("remove-chip");
+    removeBtn.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+    chip.appendChild(removeBtn);
+
+    chip.addEventListener("click", () => {
+      fetchWordMeaning(word);
+    });
+
+    removeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      removeFavorite(word);
+      renderFavorites();
+      if (nameDisplay.textContent === word) {
+        favoriteButton.classList.remove("is-faved");
+      }
+    });
+
+    favoritesList.appendChild(chip);
+  });
+}
+
+renderFavorites();
