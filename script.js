@@ -25,7 +25,7 @@ form.addEventListener("submit", (e) => {
 
 async function fetchWordMeaning(word) {
   try {
-    const response = await fetch(`${url}${word}`);
+    const response = await fetch(`${url}${encodeURIComponent(word)}`);
     const data = await response.json();
 
     if (!response.ok) {
